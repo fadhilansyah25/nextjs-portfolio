@@ -46,3 +46,18 @@ test("education keeps only the degree", async () => {
   assert.ok(text.includes("GPA 3.47"));
   assert.doesNotMatch(text, /Kominfo|Daarul|Gramedia|Data Entry/);
 });
+
+test("intro and about describe the current role", async () => {
+  const text = await getText();
+  assert.ok(text.includes("I build, maintain, and support enterprise web applications with C#/.NET, React/TypeScript, and PostgreSQL, from new features to root cause analysis in production."));
+  assert.ok(text.includes("I'm a .NET full-stack developer at Visionet Data International."));
+  assert.doesNotMatch(text, /\d\+ years|full-time position|countless/);
+});
+
+test("skills are grouped like the resume", async () => {
+  const text = await getText();
+  for (const s of ["Backend", "Frontend", "Databases", "DevOps & Observability",
+    "Entity Framework Core", "MariaDB", "Kubernetes (Kind)", "ArgoCD", "Grafana"])
+    assert.ok(text.includes(s), s);
+  assert.doesNotMatch(text, /Strong Skills|Moderate Skills|Side Learn/);
+});

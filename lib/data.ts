@@ -2,24 +2,32 @@ import React from "react";
 import type { TimelineItem } from "./types";
 
 /* import icons */
+import type { IconType } from "react-icons";
 import { CgWorkAlt } from "react-icons/cg";
-import { FaFigma, FaHtml5, FaNodeJs, FaNpm, FaReact } from "react-icons/fa";
+import { FaReact } from "react-icons/fa";
 import { LuGraduationCap } from "react-icons/lu";
 import { TbBrandGolang } from "react-icons/tb";
-import { DiCss3, DiMysql } from "react-icons/di";
 import {
-  SiAiohttp,
-  SiApollographql,
-  SiBun,
-  SiFirebase,
-  SiGraphql,
-  SiHasura,
+  SiArgo,
+  SiBootstrap,
+  SiCsharp,
+  SiCss3,
+  SiDocker,
+  SiDotnet,
+  SiGit,
+  SiGitlab,
+  SiGrafana,
+  SiHtml5,
   SiJavascript,
-  SiNextdotjs,
+  SiKubernetes,
+  SiMariadb,
+  SiMongodb,
+  SiPostgresql,
+  SiReact,
   SiRedux,
+  SiTailwindcss,
   SiTypescript,
 } from "react-icons/si";
-import { BiLogoPostgresql } from "react-icons/bi";
 
 export const links = [
   {
@@ -118,31 +126,48 @@ export const educationsData: readonly TimelineItem[] = [
   },
 ];
 
-export const skills = [
-  { label: "HTML", icon: FaHtml5 },
-  { label: "CSS", icon: DiCss3 },
-  { label: "JavaScript", icon: SiJavascript },
-  { label: "TypeScript", icon: SiTypescript },
-  { label: "React.js", icon: FaReact },
-  { label: "Next.js", icon: SiNextdotjs },
-  { label: "NPM", icon: FaNpm },
-] as const;
-
-export const moderateSkills = [
-  { label: "React Native", icon: FaReact },
-  { label: "Firebase", icon: SiFirebase },
-  { label: "Hasura", icon: SiHasura },
-  { label: "Redux", icon: SiRedux },
-  { label: "Graphql", icon: SiGraphql },
-  { label: "Apollo Client", icon: SiApollographql },
-  { label: "Figma", icon: FaFigma },
-] as const;
-
-export const beginnerSkills = [
-  { label: "HTTP", icon: SiAiohttp },
-  { label: "Node.js", icon: FaNodeJs },
-  { label: "Bun.sh", icon: SiBun },
-  { label: "Golang", icon: TbBrandGolang },
-  { label: "PostgreSQL", icon: BiLogoPostgresql },
-  { label: "MySQL", icon: DiMysql },
-] as const;
+export const skillGroups: readonly {
+  name: string;
+  skills: readonly { label: string; icon: IconType }[];
+}[] = [
+  {
+    name: "Backend",
+    skills: [
+      { label: "C#", icon: SiCsharp },
+      { label: ".NET Core Web API", icon: SiDotnet },
+      { label: "Entity Framework Core", icon: SiDotnet },
+    ],
+  },
+  {
+    name: "Frontend",
+    skills: [
+      { label: "React.js", icon: SiReact },
+      { label: "TypeScript", icon: SiTypescript },
+      { label: "JavaScript", icon: SiJavascript },
+      { label: "Redux", icon: SiRedux },
+      { label: "HTML5", icon: SiHtml5 },
+      { label: "CSS3", icon: SiCss3 },
+      { label: "Tailwind CSS", icon: SiTailwindcss },
+      { label: "Bootstrap", icon: SiBootstrap },
+    ],
+  },
+  {
+    name: "Databases",
+    skills: [
+      { label: "PostgreSQL", icon: SiPostgresql },
+      { label: "MariaDB", icon: SiMariadb },
+      { label: "MongoDB", icon: SiMongodb },
+    ],
+  },
+  {
+    name: "DevOps & Observability",
+    skills: [
+      { label: "Git", icon: SiGit },
+      { label: "GitLab CI", icon: SiGitlab },
+      { label: "Docker", icon: SiDocker },
+      { label: "Kubernetes (Kind)", icon: SiKubernetes },
+      { label: "ArgoCD", icon: SiArgo },
+      { label: "Grafana", icon: SiGrafana },
+    ],
+  },
+];

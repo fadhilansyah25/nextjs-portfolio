@@ -64,17 +64,13 @@ export default function Intro() {
         initial={{ opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <h1 className="mt-4 text-2xl font-medium">Fadil Ardiansyah</h1>
-        <h1 className="mt-4">
-          <span className="font-bold">Hello, </span> I'm{" "}
-          <span className="font-bold">web developer.</span> I've dedicated{" "}
-          <span className="underline">countless</span> hours with over the past{" "}
-          <span className="font-bold">
-            {new Date().getFullYear() - 2020}+ years
-          </span>{" "}
-          to learning <span className="font-bold">web development</span>. I
-          enjoy building <span className="italic underline">sites & apps.</span>
-        </h1>
+        <h1 className="mt-4 text-3xl font-bold">Fadil Ardiansyah</h1>
+        <p className="mt-2">.NET Full-Stack Developer</p>
+        <p className="mt-4 text-lg font-normal sm:text-xl">
+          I build, maintain, and support enterprise web applications with
+          C#/.NET, React/TypeScript, and PostgreSQL, from new features to root
+          cause analysis in production.
+        </p>
       </motion.div>
 
       {/* CTA for contact container */}

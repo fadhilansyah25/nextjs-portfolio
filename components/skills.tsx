@@ -1,6 +1,6 @@
 "use client";
 
-import { beginnerSkills, moderateSkills, skills } from "@/lib/data";
+import { skillGroups } from "@/lib/data";
 import SectionHeading from "./section-heading";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
@@ -19,7 +19,7 @@ const fadeInAnimationVariants = {
 };
 
 export default function Skills() {
-  const { ref } = useSectionInView("Skills", { amount: 0.7 });
+  const { ref } = useSectionInView("Skills", { amount: 0.2 });
 
   return (
     <motion.section
@@ -32,51 +32,22 @@ export default function Skills() {
     >
       <SectionHeading>My Skills</SectionHeading>
 
-      {/* strong skills */}
-      <h2>Strong Skills</h2>
-      <hr className="mb-4 mt-2 h-px border-0 bg-gray-200 dark:bg-gray-700" />
-      <ul className="text-md grid grid-cols-2 gap-4 text-gray-800 sm:grid-cols-3">
-        {skills.map((skill, index) => (
-          <ItemSkill
-            skill={skill.label}
-            Icon={skill.icon}
-            key={index + "-" + skill}
-            index={index}
-          />
-        ))}
-      </ul>
-
-      {/* moderate skills */}
-      <div className="mt-8">
-        <h2>Moderate Skills</h2>
-        <hr className="mb-4 mt-2 h-px border-0 bg-gray-200 dark:bg-gray-700" />
-        <ul className="text-md grid grid-cols-2 gap-4 text-gray-800 sm:grid-cols-3">
-          {moderateSkills.map((skill, index) => (
-            <ItemSkill
-              skill={skill.label}
-              Icon={skill.icon}
-              key={index + "-" + skill}
-              index={index}
-            />
-          ))}
-        </ul>
-      </div>
-
-      {/* currently skills */}
-      <div className="mt-8">
-        <h2>Side Learn Skills</h2>
-        <hr className="mb-4 mt-2 h-px border-0 bg-gray-200 dark:bg-gray-700" />
-        <ul className="text-md grid grid-cols-2 gap-4 text-gray-800 sm:grid-cols-3">
-          {beginnerSkills.map((skill, index) => (
-            <ItemSkill
-              skill={skill.label}
-              Icon={skill.icon}
-              key={index + "-" + skill}
-              index={index}
-            />
-          ))}
-        </ul>
-      </div>
+      {skillGroups.map((group) => (
+        <div className="mt-8" key={group.name}>
+          <h3>{group.name}</h3>
+          <hr className="mb-4 mt-2 h-px border-0 bg-gray-200 dark:bg-gray-700" />
+          <ul className="text-md grid grid-cols-2 gap-4 text-gray-800 sm:grid-cols-3">
+            {group.skills.map((skill, index) => (
+              <ItemSkill
+                skill={skill.label}
+                Icon={skill.icon}
+                key={skill.label}
+                index={index}
+              />
+            ))}
+          </ul>
+        </div>
+      ))}
     </motion.section>
   );
 }
