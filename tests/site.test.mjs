@@ -25,3 +25,24 @@ test("/projects redirects home", async () => {
 test("navigation has no Projects link", async () => {
   assert.doesNotMatch(await getHtml(), /href="[^"]*projects"/);
 });
+
+test("experience matches resume, newest first", async () => {
+  const text = await getText();
+  const order = [".NET Web Application Developer", "PT. Xsis Mitra Utama", "PT. GTech Digital Asia", "Hacktiv8", "Alterra Academy"];
+  const at = order.map((s) => text.indexOf(s));
+  assert.ok(at.every((i) => i >= 0));
+  assert.deepEqual(at, [...at].sort((a, b) => a - b));
+  for (const s of [
+    ".NET Web Application Developer", "June 2025 - Present",
+    ".NET Developer Trainee", "September 2024 - April 2025",
+    "Web E-Commerce Operations Intern", "October 2023 - September 2024",
+    "August 2022 - December 2022", "August 2021 - January 2022",
+  ]) assert.ok(text.includes(s), s);
+});
+
+test("education keeps only the degree", async () => {
+  const text = await getText();
+  assert.ok(text.includes("September 2018 - March 2023"));
+  assert.ok(text.includes("GPA 3.47"));
+  assert.doesNotMatch(text, /Kominfo|Daarul|Gramedia|Data Entry/);
+});

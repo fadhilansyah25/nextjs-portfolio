@@ -1,18 +1,13 @@
-type TimelineElementProps = {
-  title: string;
-  date: string;
-  location: string;
-  description: string;
-  icon: React.ReactElement;
-};
+import type { TimelineItem } from "@/lib/types";
 
 const TimelineElement = ({
   title,
   date,
   location,
-  description,
+  note,
+  points,
   icon,
-}: TimelineElementProps) => (
+}: TimelineItem) => (
   <li
     className="mb-10 ml-8 rounded-lg bg-white px-4 py-4 shadow-md dark:border 
     dark:border-white/20 dark:bg-gray-900"
@@ -30,11 +25,14 @@ const TimelineElement = ({
     <time className="mb-2 block text-sm font-normal leading-none text-gray-400 dark:text-gray-500">
       {date}
     </time>
-    <div
-      id="experience-decs"
-      className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400"
-      dangerouslySetInnerHTML={{ __html: description }}
-    />
+    <div className="mb-4 text-base font-normal text-gray-500 dark:text-gray-400">
+      {note ? <p className="mb-2">{note}</p> : null}
+      <ul className="list-outside list-disc pl-4">
+        {points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    </div>
   </li>
 );
 
