@@ -8,7 +8,7 @@ import MarioGif from "@/public/chill-mario.gif";
 import Image from "next/image";
 
 export default function About() {
-  const { ref } = useSectionInView("About", { amount: 0.5 });
+  const { ref } = useSectionInView("About");
 
   return (
     <motion.section

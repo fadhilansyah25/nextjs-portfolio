@@ -3,13 +3,11 @@ import { useActiveSectionContext } from "@/context/active-section-context";
 import { useInView } from "framer-motion";
 import { SectionName } from "./types";
 
-export function useSectionInView(
-  sectionName: SectionName,
-  optional: { amount: number } = { amount: 0 },
-) {
+export function useSectionInView(sectionName: SectionName) {
   const { setActiveSection, timesOfLastClick } = useActiveSectionContext();
   const ref = React.useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { amount: optional.amount });
+  // a section is active while it crosses a line 40% down the screen, so only one matches at a time
+  const isInView = useInView(ref, { margin: "-40% 0px -60% 0px" });
 
   React.useEffect(() => {
     let isMount = true;

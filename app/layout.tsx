@@ -13,11 +13,12 @@ const inter = Inter({ subsets: ["latin"] });
 const title = "Fadil Ardiansyah | .NET Full-Stack Developer";
 const description =
   "I build, maintain, and support enterprise web applications with C#/.NET, React/TypeScript, and PostgreSQL, from new features to root cause analysis in production.";
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    productionHost ? `https://${productionHost}` : "http://localhost:3000",
+    siteHost ? `https://${siteHost}` : "http://localhost:3000",
   ),
   title,
   description,

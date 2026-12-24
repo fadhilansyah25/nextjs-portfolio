@@ -12,7 +12,7 @@ import { useActiveSectionContext } from "@/context/active-section-context";
 
 export default function Intro() {
   const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
-  const { ref } = useSectionInView("Home", { amount: 0.5 });
+  const { ref } = useSectionInView("Home");
 
   return (
     <section

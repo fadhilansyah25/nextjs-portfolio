@@ -19,7 +19,7 @@ const fadeInAnimationVariants = {
 };
 
 export default function Skills() {
-  const { ref } = useSectionInView("Skills", { amount: 0.2 });
+  const { ref } = useSectionInView("Skills");
 
   return (
     <motion.section
@@ -72,7 +72,7 @@ const ItemSkill = ({
     }}
     custom={index}
   >
-    {Icon ? <Icon /> : null}
+    {Icon ? <Icon className="shrink-0" /> : null}
     {skill}
   </motion.li>
 );
