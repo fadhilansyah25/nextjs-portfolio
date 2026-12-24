@@ -102,7 +102,7 @@ export default function Intro() {
           className="group flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-4 
           shadow-sm outline-none transition duration-200 hover:scale-110 focus:scale-110 active:scale-105 dark:bg-black/40
           sm:py-3 sm:text-sm"
-          href="https://drive.google.com/file/d/1UtxJv5ZPRdQ6Mie6QSVdoj1X0bMIfyIy/view?usp=sharing"
+          href="https://drive.google.com/file/d/1kDTplE1T9UNNwuLzja0BqD2BPgBsUPcs/view?usp=sharing"
           target="_blank"
         >
           Download CV{" "}
