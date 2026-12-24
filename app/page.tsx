@@ -3,7 +3,6 @@ import Contact from "@/components/contact";
 import Educations from "@/components/educations";
 import Exprerience from "@/components/experience";
 import Intro from "@/components/intro";
-import Projects from "@/components/projects";
 import SectionDivider from "@/components/section-divider";
 import Skills from "@/components/skills";
 

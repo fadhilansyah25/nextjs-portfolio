@@ -1,6 +1,6 @@
 "use client";
 
-import { beginnerSkills, moderateSkills, skills, skillsData } from "@/lib/data";
+import { beginnerSkills, moderateSkills, skills } from "@/lib/data";
 import SectionHeading from "./section-heading";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";

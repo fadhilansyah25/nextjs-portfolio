@@ -4,6 +4,9 @@ const nextConfig = {
     appDir: true,
     serverActions: true,
   },
+  async redirects() {
+    return [{ source: "/projects", destination: "/", permanent: false }];
+  },
 };
 
 module.exports = nextConfig;
