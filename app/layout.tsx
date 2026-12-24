@@ -10,9 +10,20 @@ import { ToastContextProvider } from "@/context/toast-context";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const title = "Fadil Ardiansyah | .NET Full-Stack Developer";
+const description =
+  "I build, maintain, and support enterprise web applications with C#/.NET, React/TypeScript, and PostgreSQL, from new features to root cause analysis in production.";
+const siteHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+
 export const metadata: Metadata = {
-  title: "Fadil Ardiansyah | Personal Portfolio",
-  description: "Muhammad Fadil Ardiansyah, Fullstack developer ",
+  metadataBase: new URL(
+    siteHost ? `https://${siteHost}` : "http://localhost:3000",
+  ),
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

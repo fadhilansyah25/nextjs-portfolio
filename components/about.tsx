@@ -8,7 +8,7 @@ import MarioGif from "@/public/chill-mario.gif";
 import Image from "next/image";
 
 export default function About() {
-  const { ref } = useSectionInView("About", { amount: 0.5 });
+  const { ref } = useSectionInView("About");
 
   return (
     <motion.section
@@ -22,33 +22,22 @@ export default function About() {
       <SectionHeading>About me</SectionHeading>
 
       <p className="mb-3">
-        After graduating with a degree in{" "}
-        <span className="font-medium">Informatics Engineering</span>, I embarked
-        on a fulfilling journey to further my passion for programming. I
-        enrolled in a coding bootcamp and learned{" "}
-        <span className="font-medium">full-stack web development</span>.{" "}
-        <span className="italic">My favorite part of programming</span> is the
-        problem-solving aspect. I <span className="underline">love</span> the
-        feeling of finally figuring out a solution to a problem. My core stack
-        is{" "}
-        <span className="font-medium">React, Next.js, Node.js, and Golang</span>
-        . I am also familiar with TypeScript and Tailwind CSS, and I'm always
-        eager to explore new technologies and expand my skill set. I am
-        currently looking for a{" "}
-        <span className="font-medium">full-time position</span> as a software
-        developer, eager to contribute my expertise to innovative projects and
-        dynamic teams.
+        I'm a .NET full-stack developer at Visionet Data International. I turn
+        business requirements into working features and provide L3 production
+        support, tracing critical bugs to their root cause with Grafana and
+        ArgoCD.
       </p>
 
       <p className="mb-3">
-        <span className="italic">In my downtime</span>, I indulge in various
-        interests, including exploring the world of military technology,
-        following the high-speed world of Formula 1 racing, and cheering for my
-        favorite football clubs, Liverpool and Man City. I also enjoy{" "}
-        <span className="font-medium">learning new things</span>. I am currently
-        learning about{" "}
-        <span className="font-medium">islamic religion and philosophy</span>.
-        I'm also learning how to public speaking.
+        Before a release, I validate pipelines and containerized apps locally
+        with GitLab, Docker, and Kubernetes (Kind) to catch issues early. I hold
+        a bachelor's degree in Informatics Engineering from the University of
+        Pamulang.
+      </p>
+
+      <p className="mb-3">
+        Outside work, I follow Formula 1 and football, and I enjoy reading about
+        military technology, religion, and philosophy.
       </p>
 
       <figure className="mt-8">
