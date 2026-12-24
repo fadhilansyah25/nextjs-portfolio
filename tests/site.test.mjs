@@ -61,3 +61,15 @@ test("skills are grouped like the resume", async () => {
     assert.ok(text.includes(s), s);
   assert.doesNotMatch(text, /Strong Skills|Moderate Skills|Side Learn/);
 });
+
+// Build with VERCEL_PROJECT_PRODUCTION_URL=portfolio.example
+test("link preview is complete", async () => {
+  const html = await getHtml();
+  assert.match(html, /<title>Fadil Ardiansyah \| \.NET Full-Stack Developer<\/title>/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /property="og:description"/);
+  const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+  assert.equal(new URL(image).host, "portfolio.example");
+  const res = await fetch(BASE + new URL(image).pathname);
+  assert.equal(res.headers.get("content-type"), "image/png");
+});
