@@ -11,15 +11,22 @@ import { useToastContext } from "@/context/toast-context";
 export default function Contact() {
   const { ref } = useSectionInView("Contact");
   const { setToast } = useToastContext();
+  // React clears the form after every submit, so keep the text when sending fails
+  const [draft, setDraft] = React.useState({ email: "", message: "" });
 
   const handleSendEmail = async (formData: FormData) => {
     const { error } = await sendEmail(formData);
 
     if (error) {
+      setDraft({
+        email: String(formData.get("sender-email") ?? ""),
+        message: String(formData.get("sender-message") ?? ""),
+      });
       setToast({ message: error, typeNotif: "error" });
       return;
     }
 
+    setDraft({ email: "", message: "" });
     setToast({ message: "Email sent successfully!" });
   };
 
@@ -57,6 +64,7 @@ export default function Contact() {
           dark:bg-opacity-80 dark:focus:bg-opacity-100 dark:text-black"
           type="email"
           placeholder="Your email"
+          defaultValue={draft.email}
           required
           maxLength={500}
         />
@@ -66,6 +74,7 @@ export default function Contact() {
           cols={30}
           rows={10}
           placeholder="Your message"
+          defaultValue={draft.message}
           className="mb-4 h-52 rounded-sm border border-black/5 p-4 dark:bg-white 
           dark:bg-opacity-80 dark:focus:bg-opacity-100 dark:text-black"
           required

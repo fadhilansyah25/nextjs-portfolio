@@ -24,6 +24,8 @@ export default function ThemeSwitch() {
     const localTheme = window.localStorage.getItem("theme") as Theme | null;
 
     if (localTheme) {
+      // the saved theme is only known in the browser, after hydration
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTheme(localTheme);
 
       if (localTheme === "dark") {

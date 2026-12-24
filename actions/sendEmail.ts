@@ -5,8 +5,6 @@ import { Resend } from "resend";
 import { getErrorMessage, validateString } from "@/lib/utils";
 import ContactFormEmail from "@/email/contact-form-email";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export const sendEmail = async (formData: FormData) => {
   const senderEmail = formData.get("sender-email");
   const senderMessage = formData.get("sender-message");
@@ -24,31 +22,25 @@ export const sendEmail = async (formData: FormData) => {
     };
   }
 
-  let data;
   try {
-    data = await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { data, error } = await resend.emails.send({
       from: "Contact Form <onboarding@resend.dev>",
       to: "fadilansyah25.dev@gmail.com",
       subject: "Message from contact form personal website",
-      reply_to: senderEmail,
+      replyTo: senderEmail,
       react: React.createElement(ContactFormEmail, {
         message: senderMessage,
         senderEmail: senderEmail,
       }),
     });
 
-    if (!data.id) {
-      if (getErrorMessage(data)) {
-        throw new Error(getErrorMessage(data));
-      }
+    if (error) {
+      return { error: getErrorMessage(error) };
     }
-  } catch (error: unknown) {
-    return {
-      error: getErrorMessage(error),
-    };
-  }
 
-  return {
-    data,
-  };
+    return { data };
+  } catch (error: unknown) {
+    return { error: getErrorMessage(error) };
+  }
 };

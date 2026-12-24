@@ -4,14 +4,12 @@ import type { TimelineItem } from "./types";
 /* import icons */
 import type { IconType } from "react-icons";
 import { CgWorkAlt } from "react-icons/cg";
-import { FaReact } from "react-icons/fa";
+import { FaCss3Alt, FaReact } from "react-icons/fa";
 import { LuGraduationCap } from "react-icons/lu";
-import { TbBrandGolang } from "react-icons/tb";
+import { TbBrandCSharp, TbBrandGolang } from "react-icons/tb";
 import {
   SiArgo,
   SiBootstrap,
-  SiCsharp,
-  SiCss3,
   SiDocker,
   SiDotnet,
   SiGit,
@@ -133,7 +131,7 @@ export const skillGroups: readonly {
   {
     name: "Backend",
     skills: [
-      { label: "C#", icon: SiCsharp },
+      { label: "C#", icon: TbBrandCSharp },
       { label: ".NET Core Web API", icon: SiDotnet },
       { label: "Entity Framework Core", icon: SiDotnet },
     ],
@@ -146,7 +144,7 @@ export const skillGroups: readonly {
       { label: "JavaScript", icon: SiJavascript },
       { label: "Redux", icon: SiRedux },
       { label: "HTML5", icon: SiHtml5 },
-      { label: "CSS3", icon: SiCss3 },
+      { label: "CSS3", icon: FaCss3Alt },
       { label: "Tailwind CSS", icon: SiTailwindcss },
       { label: "Bootstrap", icon: SiBootstrap },
     ],

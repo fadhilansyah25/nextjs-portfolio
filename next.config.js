@@ -1,8 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    appDir: true,
-    serverActions: true,
+  images: {
+    qualities: [75, 95],
   },
   async redirects() {
     return [{ source: "/projects", destination: "/", permanent: false }];
